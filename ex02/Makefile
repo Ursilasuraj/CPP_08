@@ -2,12 +2,12 @@ CXX = c++
 
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -I includes
 
-NAME = ex00
+NAME = ex02
 
 SRC_DIR = src
 OBJ_DIR = objs
 
-SRCS = main.cpp
+SRCS = main.cpp span.cpp
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(SRCS:.cpp=.o))
 

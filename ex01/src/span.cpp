@@ -6,7 +6,7 @@
 /*   By: us <us@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:58:01 by us                #+#    #+#             */
-/*   Updated: 2026/12/07 15:58:04 by us               ###   ########.fr       */
+/*   Updated: 2026/12/08 18:22:51 by us               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,14 +54,12 @@ unsigned int Span::shortestSpan() const
     
     std::sort(sortedNumbers.begin(), sortedNumbers.end());
 
-    unsigned int shortest = static_cast<unsigned int>(sortedNumbers[1]) -
-        static_cast<unsigned int>(sortedNumbers[0]);
+    unsigned int shortest = sortedNumbers[1] -
+       sortedNumbers[0];
     
     for (std::size_t i = 2; i < sortedNumbers.size(); ++i)
     {
-        unsigned int current =
-            static_cast<unsigned int>(sortedNumbers[i]) -
-            static_cast<unsigned int>(sortedNumbers[i - 1]);
+        unsigned int current = sortedNumbers[i] - sortedNumbers[i - 1];
 
         if (current < shortest)
             shortest = current;
@@ -76,7 +74,6 @@ unsigned int Span::longestSpan() const
 
     int minimum = *std::min_element(_numbers.begin(), _numbers.end());
     int maximum = *std::max_element(_numbers.begin(), _numbers.end());
-    return static_cast<unsigned int>(maximum) -
-        static_cast<unsigned int>(minimum);
+    return maximum - minimum;
 }
 
